@@ -3304,7 +3304,7 @@ Func __WinAPI_GetTcpTable()
 		Else
 			$aRes[$i][1] = "UNKNOWN"
 		EndIf
-        $aRet = DllCall("ws2_32.dll", "str", "inet_ntoa", "uint", DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 1)) ; local IP / translate
+		$aRet = DllCall("ws2_32.dll", "str", "inet_ntoa", "uint", DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 1)) ; local IP / translate
 		$aRes[$i][2] = $aRet[0]
 		$aRet = DllCall("ws2_32.dll", "ushort", "ntohs", "uint", DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 2)) ; local port / translate
 		$aRes[$i][3] = $aRet[0]
