@@ -3298,8 +3298,13 @@ Func __WinAPI_GetTcpTable()
 
 	For $i = 0 To $iNumEntries - 1
 		$aRes[$i][0] = DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 0)
-		$aRes[$i][1] = $aConnState[$aRes[$i][0] - 1]
-		$aRet = DllCall("ws2_32.dll", "str", "inet_ntoa", "uint", DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 1)) ; local IP / translate
+		; some systems report state 0, so guard the index
+		If $aRes[$i][0] >= 1 And $aRes[$i][0] <= 12 Then
+			$aRes[$i][1] = $aConnState[$aRes[$i][0] - 1]
+		Else
+			$aRes[$i][1] = "UNKNOWN"
+		EndIf
+        $aRet = DllCall("ws2_32.dll", "str", "inet_ntoa", "uint", DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 1)) ; local IP / translate
 		$aRes[$i][2] = $aRet[0]
 		$aRet = DllCall("ws2_32.dll", "ushort", "ntohs", "uint", DllStructGetData($tMIB_TCPTABLE, 1, 2 + $i * 5 + 2)) ; local port / translate
 		$aRes[$i][3] = $aRet[0]
